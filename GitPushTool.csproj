@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>GitPushTool</AssemblyName>
+    <RootNamespace>GitPushTool</RootNamespace>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.1</Version>
+    <FileVersion>1.0.1.0</FileVersion>
+    <Product>Git 推送助手</Product>
+    <Description>登录 GitHub，选择文件夹，一键提交并推送</Description>
+    <Company>GitPushTool</Company>
+    <Copyright>Copyright © 2026</Copyright>
+    <NeutralLanguage>zh-CN</NeutralLanguage>
+    <DebugType>embedded</DebugType>
+    <PublishSingleFile>false</PublishSingleFile>
+    <!-- This app builds its WinForms UI in code; designer serialization analyzers do not apply. -->
+    <NoWarn>$(NoWarn);WFO1000;WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\icon.ico" LogicalName="GitPushTool.icon.ico" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,12 @@
+bin/
+obj/
+.build/
+dist/
+*.user
+*.suo
+.vs/
+self-test.log
+api-test.log
+ui-smoke.log
+picker-cols.txt
+*.tmp
