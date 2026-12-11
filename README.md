@@ -1,6 +1,6 @@
 # Git 推送助手（GitPushTool）
 
-一个 Windows 原生图形化 Git 推送工具：登录 GitHub，选择本地文件夹，一键提交并推送。界面使用 **C# WinForms（.NET 9）**，窗口采用系统默认标题栏和原生控件，不依赖 PyQt5、Electron 或第三方 UI 框架。
+一个 Windows 原生图形化 Git 推送工具：登录 GitHub，选择本地文件夹，一键提交并推送。界面使用 **WPF（.NET 9）**，窗口采用 Windows 默认标题栏，布局由 WPF 自动按 DPI 排版，不依赖 PyQt5、Electron 或第三方 UI 框架。
 
 ![主界面](docs/main.png)
 
@@ -11,7 +11,7 @@
   - OAuth App 设备流浏览器授权（需要自己的 Client ID）
   - 登录状态加密保存，下次启动自动恢复并校验
 - **指定文件夹推送**
-  - 文件夹选择、最近文件夹、拖拽文件夹到窗口
+  - 文件夹选择、拖拽文件夹到窗口
   - 自动检测 Git 仓库、当前分支、origin、未提交变更、领先/落后提交
   - 非 Git 文件夹可一键初始化
   - 为没有 Git 身份的仓库自动配置 GitHub noreply 提交身份
@@ -26,19 +26,13 @@
   - 直接创建空仓库，创建后自动填入地址
 - **可视化反馈**
   - 实时彩色 Git 日志
-  - 变更文件列表（状态、路径、大小），双击定位文件
+  - 变更文件列表（状态、路径、大小）
   - 顶部概览：变更数、待推送提交、当前分支
   - 内置使用说明和常见问题
 
 ## 截图
 
-| 登录 GitHub | 选择仓库 |
-|---|---|
-| ![登录](docs/login.png) | ![选择仓库](docs/repo-picker.png) |
-
-| 新建仓库 | 提交流程 |
-|---|---|
-| ![新建仓库](docs/create-repo.png) | ![提交卡片](docs/push-card.png) |
+![主界面](docs/main.png)
 
 ## 运行要求
 
@@ -68,7 +62,7 @@ git-push-tool\dist\GitPushTool.exe
 .\git-push-tool\dist\GitPushTool.exe
 ```
 
-> **高 DPI 缩放**：程序使用 Per-Monitor V2 DPI 感知，并根据 96 DPI 设计尺寸自动缩放；在 125% / 150% 缩放下文字清晰、布局按比例放大，窗口大小会自动限制在当前屏幕工作区内。
+> **高 DPI 缩放**：界面使用 WPF 矢量布局，自动响应 125% / 150% / 200% 缩放；文字清晰，控件不会因字体变大而互相覆盖。窗口可以自由拖动缩放（最小 900 × 620）。
 
 `dist` 目录中的 4 个文件需要放在一起；也可以把整个目录压缩后复制到其他机器，但目标机器仍需安装 .NET 9 Desktop Runtime。若希望完全免运行时，请参考下方“打包为独立程序”。
 
@@ -78,7 +72,7 @@ git-push-tool\dist\GitPushTool.exe
 
 ```powershell
 cd git-push-tool
-dotnet run --project GitPushTool.csproj
+dotnet run --project ..\git-push-tool-wpf\GitPushTool.Wpf.csproj
 ```
 
 或双击 `run.bat`（有 `dist` 时优先启动已发布版本）。
@@ -170,7 +164,7 @@ dist\GitPushTool.runtimeconfig.json
 如果希望目标机器不安装 .NET 运行时，可以将项目改为自包含发布：
 
 ```powershell
-dotnet publish GitPushTool.csproj -c Release -r win-x64 --self-contained true `
+dotnet publish ..\git-push-tool-wpf\GitPushTool.Wpf.csproj -c Release -r win-x64 --self-contained true `
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
   -o dist-standalone
 ```
@@ -236,35 +230,34 @@ GitHub 单文件上限 100 MB。移出大文件、加入 `.gitignore`，或使�
 
 ```text
 git-push-tool/
-├─ App/
-│  ├─ AppSettings.cs        # 设置、日志路径、原子写入
-│  ├─ SecureStore.cs        # Windows DPAPI
-│  ├─ Models.cs             # 账号、仓库、变更模型与安全存储
-│  ├─ GitHubClient.cs       # GitHub REST API、OAuth 设备流
-│  ├─ GitService.cs         # Git 命令、状态解析、错误翻译
-│  ├─ Formatting.cs         # 大小/计数格式化、Token 脱敏
-│  └─ SelfTest.cs           # 端到端自检
-├─ UI/
-│  ├─ Theme.cs              # 配色、字体、图标、控件工厂
-│  ├─ Controls.cs           # 圆角卡片/按钮、步骤头、统计卡
-│  ├─ MainForm.cs           # 主窗口与推送流程
-│  ├─ LoginForm.cs          # 两种 GitHub 登录方式
-│  ├─ RepoPickerForm.cs     # 仓库列表选择
-│  └─ CreateRepoForm.cs     # 新建空仓库
+├─ App/                        # 共用核心（无 UI 依赖）
+│  ├─ AppSettings.cs           # 设置、路径、原子写入
+│  ├─ SecureStore.cs           # Windows DPAPI
+│  ├─ Models.cs                # 账号、仓库、变更模型
+│  ├─ GitHubClient.cs          # GitHub REST API、OAuth 设备流
+│  ├─ GitService.cs            # Git 命令、状态解析、错误翻译
+│  ├─ Formatting.cs            # 大小/计数格式化、Token 脱敏
+│  └─ SelfTest.cs              # 端到端自检
 ├─ Assets/icon.ico
-├─ docs/                    # 界面截图
-├─ Program.cs               # 入口、单实例、异常处理、诊断模式
-├─ GitPushTool.csproj
-├─ app.manifest             # 标准窗口、Per-Monitor V2 DPI
-├─ build.ps1
-├─ build.bat
+├─ docs/                       # 界面截图
+├─ dist/                       # 已发布程序
+├─ build.ps1 / build.bat       # 发布 WPF 版本
 ├─ run.bat
 └─ README.md
+
+git-push-tool-wpf/             # WPF 界面项目
+├─ App.xaml / App.xaml.cs
+├─ MainWindow.xaml / .cs
+├─ LoginWindow.xaml / .cs
+├─ RepoPickerWindow.xaml / .cs
+├─ CreateRepoWindow.xaml / .cs
+├─ GitPushTool.Wpf.csproj
+└─ app.manifest
 ```
 
 ## 已知限制
 
-- 仅支持 Windows（DPAPI 与 WinForms）。
+- 仅支持 Windows（DPAPI 与 WPF）。
 - 仅支持 `github.com`，暂不支持 GitHub Enterprise。
 - 不内置 Git LFS、Pull Request、Issue 管理或分支合并功能。
 - 暂不处理 Git 子模块（submodule）的递归推送。
@@ -272,4 +265,4 @@ git-push-tool/
 
 ## 版本
 
-`1.0.1` · 2026-12
+`1.0.2` · 2026-12

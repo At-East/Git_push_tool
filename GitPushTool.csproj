@@ -11,8 +11,8 @@
     <RootNamespace>GitPushTool</RootNamespace>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.0.1</Version>
-    <FileVersion>1.0.1.0</FileVersion>
+    <Version>1.0.2</Version>
+    <FileVersion>1.0.2.0</FileVersion>
     <Product>Git 推送助手</Product>
     <Description>登录 GitHub，选择文件夹，一键提交并推送</Description>
     <Company>GitPushTool</Company>

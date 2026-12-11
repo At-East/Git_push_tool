@@ -15,8 +15,9 @@ if (Test-Path (Join-Path $root "dist")) {
     Remove-Item (Join-Path $root "dist") -Recurse -Force
 }
 
-Write-Host "Publishing GitPushTool (win-x64, framework-dependent)..." -ForegroundColor Cyan
-dotnet publish GitPushTool.csproj `
+$wpfProject = Join-Path (Split-Path $root -Parent) "git-push-tool-wpf\GitPushTool.Wpf.csproj"
+Write-Host "Publishing GitPushTool WPF (win-x64, framework-dependent)..." -ForegroundColor Cyan
+dotnet publish $wpfProject `
     -c Release `
     -r win-x64 `
     --self-contained false `

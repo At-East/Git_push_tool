@@ -312,7 +312,7 @@ public sealed class MainForm : Form
             Dock = DockStyle.Right,
             AutoSize = false,
             Width = 92,
-            Text = "v1.0.1",
+            Text = "v1.0.2",
             TextAlign = ContentAlignment.MiddleRight,
             ForeColor = Theme.Faint,
             BackColor = Theme.Surface,
@@ -1030,7 +1030,7 @@ public sealed class MainForm : Form
         AddHelpBody(help, "组织仓库 403：可能需要在 GitHub 设置中为令牌启用 SAML SSO。");
 
         AddHelpHeading(help, "关于");
-        AddHelpBody(help, "Git 推送助手 v1.0.1 · 使用 Windows 原生 WinForms 界面，不依赖第三方 UI 框架。");
+        AddHelpBody(help, "Git 推送助手 v1.0.2 · 使用 Windows 原生 WinForms 界面，不依赖第三方 UI 框架。");
         AddHelpBody(help, "本程序只调用本机 git 命令和 GitHub REST API，不上传文件夹内容到其他位置。");
 
         return help;

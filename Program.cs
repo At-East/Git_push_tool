@@ -28,7 +28,7 @@ internal static class Program
 
         if (args.Contains("--version", StringComparer.OrdinalIgnoreCase))
         {
-            Console.WriteLine("Git 推送助手 1.0.1");
+            Console.WriteLine("Git 推送助手 1.0.2");
             return 0;
         }
 
