@@ -2,11 +2,11 @@ bin/
 obj/
 .build/
 dist/
+dist-standalone/
+.vs/
 *.user
 *.suo
-.vs/
 self-test.log
-api-test.log
 ui-smoke.log
-picker-cols.txt
+api-test.log
 *.tmp

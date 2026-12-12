@@ -1,0 +1,121 @@
+<Window x:Class="GitPushTool.Wpf.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="登录 GitHub - Git 推送助手"
+        Width="640" Height="590" MinWidth="600" MinHeight="540"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        ShowInTaskbar="False" Background="{StaticResource BgBrush}"
+        FontFamily="Microsoft YaHei UI" FontSize="13"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" Closing="Window_Closing">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="84" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="66" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource DarkBrush}" Padding="22,14">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="登录 GitHub" FontSize="21" FontWeight="Bold" Foreground="White" />
+                <TextBlock Text="登录后即可创建仓库、选择仓库并安全推送" FontSize="12"
+                           Foreground="#C9D1D9" Margin="0,3,0,0" />
+            </StackPanel>
+        </Border>
+
+        <TabControl x:Name="Tabs" Grid.Row="1" Margin="16,10,16,0" SelectionChanged="Tabs_SelectionChanged">
+            <TabItem Header="访问令牌">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Text="使用 GitHub 访问令牌登录。令牌只保存在本机，并使用 Windows 数据保护加密。"
+                                   Style="{StaticResource Subtle}" />
+                        <TextBlock Text="GitHub 访问令牌" FontWeight="SemiBold" Margin="0,16,0,6" />
+                        <PasswordBox x:Name="TokenBox" Height="36" Padding="8,6" FontSize="13"
+                                     BorderBrush="{StaticResource BorderBrush}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock>
+                                <Hyperlink RequestNavigate="OpenLink" NavigateUri="https://github.com/settings/tokens/new?scopes=repo&amp;description=Git%20%E6%8E%A8%E9%80%81%E5%8A%A9%E6%89%8B">创建经典令牌（勾选 repo）</Hyperlink>
+                            </TextBlock>
+                            <TextBlock Text="   ·   " Foreground="{StaticResource FaintBrush}" />
+                            <TextBlock>
+                                <Hyperlink RequestNavigate="OpenLink" NavigateUri="https://github.com/settings/personal-access-tokens/new">创建细粒度令牌</Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <Border Background="#F6F8FA" BorderBrush="{StaticResource SoftBorderBrush}"
+                                BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,14,0,0">
+                            <TextBlock Style="{StaticResource Subtle}"
+                                       Text="细粒度令牌：仓库权限至少选择 Contents（Read and write）与 Metadata（Read）。&#10;经典令牌：请勾选 repo。令牌权限不足时，推送会收到 403 错误。" />
+                        </Border>
+
+                        <TextBlock Style="{StaticResource Faint}" Margin="0,12,0,0"
+                                   Text="提示：登录只验证令牌并读取账号信息，不会上传令牌。GitHub 密码登录已不受支持。" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="浏览器授权">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Style="{StaticResource Subtle}"
+                                   Text="通过 GitHub OAuth App 的设备授权登录，不需要输入密码。此方式需要你自己的 OAuth App Client ID。" />
+                        <TextBlock Text="OAuth App Client ID" FontWeight="SemiBold" Margin="0,16,0,6" />
+                        <TextBox x:Name="ClientIdBox" Style="{StaticResource Input}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock>
+                                <Hyperlink RequestNavigate="OpenLink" NavigateUri="https://github.com/settings/developers">创建 OAuth App</Hyperlink>
+                            </TextBlock>
+                            <TextBlock Text="   在 OAuth App 设置中勾选 Enable Device Flow"
+                                       Style="{StaticResource Faint}" />
+                        </StackPanel>
+
+                        <Border Background="#F6F8FA" BorderBrush="{StaticResource SoftBorderBrush}"
+                                BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,14,0,0">
+                            <TextBlock Style="{StaticResource Subtle}"
+                                       Text="使用步骤：创建 OAuth App → 勾选 Enable Device Flow → 将 Client ID 填到上方。&#10;普通用户没有 OAuth App 时，建议直接使用左侧的访问令牌登录。" />
+                        </Border>
+
+                        <Border x:Name="CodePanel" Visibility="Collapsed" Background="#F6F8FA"
+                                BorderBrush="{StaticResource SoftBorderBrush}" BorderThickness="1"
+                                CornerRadius="6" Padding="14" Margin="0,14,0,0">
+                            <StackPanel>
+                                <TextBlock Text="在浏览器中打开 github.com/login/device，输入此代码："
+                                           Style="{StaticResource Subtle}" />
+                                <TextBlock x:Name="CodeText" Text="--------" FontFamily="Consolas"
+                                           FontSize="30" FontWeight="Bold" Margin="0,4,0,8" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="复制代码" Style="{StaticResource SecondaryButton}"
+                                            Padding="12,6" Click="CopyCode_Click" />
+                                    <Button Content="打开授权页" Style="{StaticResource LinkButton}"
+                                            Margin="14,0,0,0" Click="OpenDevice_Click" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource Faint}" Margin="0,12,0,0"
+                                   Text="授权完成后窗口会自动继续登录。授权码有效期约 15 分钟。" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource SoftBorderBrush}" BorderThickness="0,1,0,0" Padding="18,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="StatusText" Text="选择一种登录方式。" Style="{StaticResource Subtle}" />
+                    <ProgressBar x:Name="Progress" Height="3" IsIndeterminate="True" Visibility="Collapsed"
+                                 Margin="0,4,0,0" />
+                </StackPanel>
+                <Button x:Name="CancelButton" Grid.Column="1" Content="取消"
+                        Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="Cancel_Click" />
+                <Button x:Name="PrimaryButton" Grid.Column="2" Content="登录 GitHub"
+                        Style="{StaticResource PrimaryButton}" MinWidth="150" Click="Primary_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

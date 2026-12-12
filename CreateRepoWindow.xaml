@@ -1,0 +1,72 @@
+<Window x:Class="GitPushTool.Wpf.CreateRepoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="新建 GitHub 仓库 - Git 推送助手"
+        Width="520" Height="470" MinWidth="480" MinHeight="430"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        ShowInTaskbar="False" Background="{StaticResource BgBrush}"
+        FontFamily="Microsoft YaHei UI" FontSize="13"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" Closing="Window_Closing">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="76" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="64" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource SoftBorderBrush}" BorderThickness="0,0,0,1" Padding="24,14">
+            <StackPanel>
+                <TextBlock Text="新建 GitHub 仓库" FontSize="19" FontWeight="Bold" />
+                <TextBlock Text="创建一个空仓库，然后把当前文件夹推送上去" Style="{StaticResource Subtle}"
+                           Margin="0,2,0,0" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,16">
+                <TextBlock Style="{StaticResource Subtle}"
+                           Text="仓库将创建在你的 GitHub 账号下。空仓库不包含 README，首次推送不会发生冲突。" />
+
+                <TextBlock Text="仓库名称" FontWeight="SemiBold" Margin="0,14,0,6" />
+                <TextBox x:Name="NameBox" Style="{StaticResource Input}" />
+                <TextBlock Style="{StaticResource Faint}" Margin="0,5,0,0"
+                           Text="只能包含字母、数字、点、下划线和连字符，例如 my-project。" />
+
+                <TextBlock Text="描述（可选）" FontWeight="SemiBold" Margin="0,12,0,6" />
+                <TextBox x:Name="DescriptionBox" Style="{StaticResource Input}" Height="64"
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                         VerticalScrollBarVisibility="Auto" />
+
+                <CheckBox x:Name="PrivateCheck" Content="私有仓库（只有你和你邀请的人可见）"
+                          IsChecked="True" Margin="0,12,0,0" FontSize="12.5" />
+
+                <Border Background="#F6F8FA" BorderBrush="{StaticResource SoftBorderBrush}"
+                        BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,12,0,0">
+                    <TextBlock Style="{StaticResource Subtle}"
+                               Text="创建完成后会自动把仓库地址填入主界面，确认分支和提交说明后点击“提交并推送”。" />
+                </Border>
+
+                <TextBlock x:Name="StatusText" Foreground="{StaticResource RedBrush}" FontSize="12"
+                           Margin="0,10,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource SoftBorderBrush}" BorderThickness="0,1,0,0" Padding="20,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ProgressBar x:Name="Progress" Width="160" Height="4" IsIndeterminate="True"
+                             Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                <Button x:Name="CancelButton" Grid.Column="1" Content="取消"
+                        Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="Cancel_Click" />
+                <Button x:Name="CreateButton" Grid.Column="2" Content="创建仓库"
+                        Style="{StaticResource PrimaryButton}" MinWidth="120" Click="Create_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
